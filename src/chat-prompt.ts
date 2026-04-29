@@ -14,6 +14,7 @@ class MessengerAIChatComponent extends HTMLElement {
   private environment!: EnvType;
   private conversationHistory: IMessage[];
   private isMinimized: boolean;
+  private initialized: boolean;
   private readonly handleSendBound: () => void;
   private readonly handleScrollBound: () => void;
 
@@ -29,6 +30,7 @@ class MessengerAIChatComponent extends HTMLElement {
     this.autoScroll = true;
     this.conversationHistory = [];
     this.isMinimized = false;
+    this.initialized = false;
     this.handleSendBound = () => this.handleSend();
     this.handleScrollBound = () => this.onScroll();
 
@@ -108,7 +110,8 @@ class MessengerAIChatComponent extends HTMLElement {
   }
 
   private initializeComponent(): void {
-    if (this.input) return;
+    if (this.initialized) return;
+    this.initialized = true;
 
     this.input = this.shadowRoot?.getElementById('input') as HTMLTextAreaElement;
     this.display = this.shadowRoot?.getElementById('display') as HTMLDivElement;
@@ -389,6 +392,7 @@ class MessengerAIChatComponent extends HTMLElement {
   disconnectedCallback(): void {
     this.sendBtn?.removeEventListener('click', this.handleSendBound);
     this.display?.removeEventListener('scroll', this.handleScrollBound);
+    this.initialized = false;
   }
 }
 
